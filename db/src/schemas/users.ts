@@ -1,5 +1,7 @@
 import { boolean, pgTable, varchar } from "drizzle-orm/pg-core"
 import { coreColumns } from "./base"
+import { relations } from "drizzle-orm"
+import { trades } from "./trades"
 
 export const users = pgTable("user", {
   ...coreColumns(),
@@ -10,3 +12,7 @@ export const users = pgTable("user", {
   options: varchar("options", { length: 8 }).array().notNull().default([]),
   stocks: varchar("stocks", { length: 8 }).array().notNull().default([])
 })
+
+export const usersRelations = relations(users, ({ many }) => ({
+  purchases: many(trades)
+}))
