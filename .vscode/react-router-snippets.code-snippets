@@ -1,0 +1,52 @@
+{
+  "rr7-server": {
+    "prefix": "rr7-server",
+    "body": [
+      "import type { Route } from \"./+types/${1:route}\"",
+      "",
+      "export const loader = ({ context }: Route.LoaderArgs) => {",
+      "  $0",
+      "}",
+      "",
+      "export const action = (args: Route.ActionArgs) => {",
+      "  $0",
+      "}",
+      "",
+      "const ${2:Component} = (args: Route.ComponentProps) => {",
+      "  return (",
+      "    <div>$0</div>",
+      "  )",
+      "}",
+      "",
+      "export default ${2:Component}"
+    ],
+    "description": "React Router v7 server route snippet with loader, action, and component"
+  },
+
+  "rr7-client": {
+    "prefix": "rr7-client",
+    "body": [
+      "import type { Route } from \"./+types/${1:route}\"",
+      "import { HydrateFallback } from \"react-router\"",
+      "",
+      "export const clientLoader = ({ context }: Route.LoaderArgs) => {",
+      "  $0",
+      "}",
+      "",
+      "export const clientAction = (args: Route.ActionArgs) => {",
+      "  $0",
+      "}",
+      "",
+      "const ${2:Component} = (args: Route.ComponentProps) => {",
+      "  return (",
+      "    <HydrateFallback>",
+      "      $0",
+      "    </HydrateFallback>",
+      "  )",
+      "}",
+      "",
+      "export default ${2:Component}"
+    ],
+    "description": "React Router v7 client route snippet with clientLoader, clientAction, and HydrateFallback"
+  }
+}

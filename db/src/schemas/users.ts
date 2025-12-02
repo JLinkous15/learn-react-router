@@ -6,7 +6,8 @@ import { trades } from "./trades"
 export const users = pgTable("user", {
   ...coreColumns(),
   name: varchar("name", { length: 30 }),
-  email: varchar("email", { length: 50 }),
+  email: varchar("email", { length: 50 }).unique().notNull(),
+  password: varchar("password", { length: 50 }).notNull(),
   isActive: boolean().default(true),
   futures: varchar("futures", { length: 8 }).array().notNull().default([]),
   options: varchar("options", { length: 8 }).array().notNull().default([]),

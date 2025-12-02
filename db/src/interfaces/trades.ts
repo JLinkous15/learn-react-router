@@ -8,5 +8,5 @@ export interface TradeOperation {
   getTradesByTicker: (payload: Partial<NewTrade>) => Promise<Trade[]>
   buyShares: (payload: NewTrade) => Promise<Trade>
   sellShares: (payload: NewTrade) => Promise<Trade>
-  deleteTrade: (id: Trade["id"]) => void
+  deleteTrade: (payload: Partial<Trade>) => void
 }

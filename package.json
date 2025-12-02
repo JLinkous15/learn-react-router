@@ -5,6 +5,10 @@
   "scripts": {
     "build": "eslint . && react-router build",
     "dev": "react-router dev",
+    "db:generate": "pnpm exec drizzle-kit generate",
+    "db:migrate": "pnpm exec drizzle-kit migrate",
+    "db:push": "pnpm exec drizzle-kit push",
+    "db:seed": "tsx ./db/seed.ts",
     "lint": "eslint . && tsc",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc"
@@ -13,7 +17,6 @@
     "@react-router/node": "^7.9.2",
     "@react-router/serve": "^7.9.2",
     "dotenv": "^17.2.3",
-    "drizzle-orm": "^0.44.7",
     "isbot": "^5.1.31",
     "pg": "^8.16.3",
     "postgres": "^3.4.7",
@@ -33,6 +36,7 @@
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
     "drizzle-kit": "^0.31.7",
+    "drizzle-orm": "^0.44.7",
     "eslint": "^9.39.1",
     "node": "link:@remix-run/eslint-config/node",
     "prettier": "^3.6.2",

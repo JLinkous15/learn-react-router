@@ -1,25 +1,47 @@
-import { eq, sql } from "drizzle-orm"
+import { eq, sql, and } from "drizzle-orm"
 import { db } from "../client"
 import type { NewUser, Symbol, User, UserOperation } from "../interfaces/users"
 import { users } from "../schemas"
 
 export class UserService implements UserOperation {
+  async getSession(request: Request) {
+    const cookie = request.headers.get("cookie")
+    const sessionId = cookie?.match(/session=([A-Za-z0-9-]+)/)?.[1]
+    return {
+      get(key: string) {
+        if (key === "userId") return sessionId
+        return null
+      }
+    }
+  }
+  async login(data: Partial<NewUser>) {
+    const { email, password } = data
+    if (!email) throw new Error("email required")
+    if (!password) throw new Error("password required")
+
+    const result = await db.query.users.findFirst({
+      where: and(eq(users.email, email), eq(users.password, password))
+    })
+
+    if (!result) throw new Error("Invalid email or password")
+
+    return result
+  }
+
   async getAll() {
-    // fetch user from DB
-    const rows = await db.select().from(users)
+    const rows = await db.query.users.findMany()
     return rows
   }
 
   async get(id: User["id"]) {
     if (!id) throw new Error("User id required")
-    const result = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, id))
-      .limit(1)
-    if (!result.length) throw new Error(`User ${id} not found`)
 
-    return result[0]
+    const user = await db.query.users.findFirst({
+      where: eq(users.id, id)
+    })
+
+    if (!user) throw new Error(`User ${id} not found`)
+    return user
   }
 
   async create(data: NewUser) {

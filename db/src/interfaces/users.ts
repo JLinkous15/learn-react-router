@@ -8,6 +8,8 @@ export type Symbol = {
 }
 
 export interface UserOperation {
+  getSession: (request: Request) => any
+  login: (data: Partial<NewUser>) => Promise<User>
   getAll: () => Promise<User[] | undefined>
   get: (id: User["id"]) => Promise<User | undefined>
   create: (data: NewUser) => Promise<User | undefined>
